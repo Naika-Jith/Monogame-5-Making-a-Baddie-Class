@@ -1,20 +1,25 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace Monogame_5_Making_a_Baddie_Class
 {
     public class Ghost
     {
-        private List<Texture2D> _texture;
+        private List<Texture2D> _textures;
         private Vector2 _speed;
         private Rectangle _location;
         private int _textureIndex; // Allows us to control what texture is drawn
+
+
+        public void Update(MouseState mouseState)
+        {
+
+        }
+
+
 
 
         public Rectangle Rect
@@ -25,14 +30,18 @@ namespace Monogame_5_Making_a_Baddie_Class
 
         }
 
-        public Ghost(List<Texture2D> textures, Rectangle location)
+        public Ghost(List<Texture2D> textures, Rectangle location)//The Constructor
         {
-            _texture = textures;
+            _textures = textures;
             _textureIndex = 0;
             _speed = Vector2.Zero;
             _location = location;
         }
 
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            spriteBatch.Draw(_textures[0], _location, Color.White);
+        }
 
 
 

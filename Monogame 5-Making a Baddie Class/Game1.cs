@@ -32,6 +32,8 @@ namespace Monogame_5_Making_a_Baddie_Class
         Screen screen;
         Rectangle window;
 
+        Ghost ghost1;
+
 
         public Game1()
         {
@@ -54,6 +56,9 @@ namespace Monogame_5_Making_a_Baddie_Class
             _graphics.ApplyChanges();
 
             base.Initialize();
+
+            ghost1 = new Ghost(ghostTextures, new Rectangle(150, 250, 40, 40));
+
         }
 
         protected override void LoadContent()
@@ -101,6 +106,11 @@ namespace Monogame_5_Making_a_Baddie_Class
             GraphicsDevice.Clear(Color.Azure);
 
             // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(backgroundTexture, window, Color.White);
+            ghost1.Draw(_spriteBatch);
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
