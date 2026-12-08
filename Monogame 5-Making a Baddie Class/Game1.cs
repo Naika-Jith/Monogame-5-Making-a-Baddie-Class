@@ -96,7 +96,9 @@ namespace Monogame_5_Making_a_Baddie_Class
 
             // TODO: Add your update logic here
 
+
             mouseState = Mouse.GetState();
+            ghost1.Update(mouseState);
 
             base.Update(gameTime);
         }

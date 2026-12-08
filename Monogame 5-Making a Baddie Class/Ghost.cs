@@ -12,10 +12,11 @@ namespace Monogame_5_Making_a_Baddie_Class
         private Vector2 _speed;
         private Rectangle _location;
         private int _textureIndex; // Allows us to control what texture is drawn
-
+        private SpriteEffects _direction;
 
         public void Update(MouseState mouseState)
         {
+
 
         }
 
@@ -36,6 +37,7 @@ namespace Monogame_5_Making_a_Baddie_Class
             _textureIndex = 0;
             _speed = Vector2.Zero;
             _location = location;
+            _direction = SpriteEffects.None;
         }
 
         public void Draw(SpriteBatch spriteBatch)
