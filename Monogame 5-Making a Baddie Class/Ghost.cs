@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 
 namespace Monogame_5_Making_a_Baddie_Class
@@ -13,10 +14,45 @@ namespace Monogame_5_Making_a_Baddie_Class
         private Rectangle _location;
         private int _textureIndex; // Allows us to control what texture is drawn
         private SpriteEffects _direction;
+        private float _animationSpeed;
+        private float _seconds;
 
-        public void Update(MouseState mouseState)
+        public void Update(GameTime gameTime, MouseState mouseState)
         {
 
+            // Horizontal movement
+            if (mouseState.X < _location.X)
+            {
+                _direction = SpriteEffects.FlipHorizontally;
+                _speed.X = -1;
+            }
+            else if (mouseState.X > _location.X)
+            {
+                _direction = SpriteEffects.None;
+                _speed.X = 1;
+            }
+
+            // Vertical movement
+            if (mouseState.Y < _location.Y)
+            {
+                _speed.Y = -1;
+            }
+            else if (mouseState.Y > _location.Y)
+            {
+                _speed.Y = 1;
+            }
+
+            //Only move if the mouse button is down
+            if (mouseState.LeftButton == ButtonState.Released)
+            {
+                _speed = Vector2.Zero; //Sets speed to zero if mouse not clicked
+                _textureIndex = 0; //This displays the correct texture,-
+                _seconds = 0f; //and resets our frame timer
+            }
+
+
+            // Apply movement
+            _location.Offset(_speed);
 
         }
 
@@ -38,18 +74,20 @@ namespace Monogame_5_Making_a_Baddie_Class
             _speed = Vector2.Zero;
             _location = location;
             _direction = SpriteEffects.None;
+            _location.Offset(_speed);
+            _animationSpeed = 0.2f;
+            _seconds = 0;
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(_textures[0], _location, Color.White);
+            spriteBatch.Draw(_textures[_textureIndex], _location, null, Color.White, 0f, Vector2.Zero, _direction, 1);
+            
+            //_textures[0] specified the texture to draw
+            //_location specifes the rectangle to draw into
+            //_direction applies the SpriteEffects
+
         }
-
-
-
-
-
-
 
 
     }
